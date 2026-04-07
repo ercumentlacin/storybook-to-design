@@ -83,7 +83,7 @@ describe('CatalogService.build()', () => {
       vi.mocked(CacheManager.isCacheValid).mockReturnValue(true);
       // Registry file exists on disk
       mockExistsSync.mockReturnValue(true);
-      mockReadFile.mockResolvedValue(JSON.stringify(SAMPLE_REGISTRY) as unknown as Buffer);
+      mockReadFile.mockResolvedValue(JSON.stringify(SAMPLE_REGISTRY));
 
       // Act
       await service.build({ monorepoRoot: '/repo' });
@@ -100,7 +100,7 @@ describe('CatalogService.build()', () => {
       });
       vi.mocked(CacheManager.isCacheValid).mockReturnValue(true);
       mockExistsSync.mockReturnValue(true);
-      mockReadFile.mockResolvedValue(JSON.stringify(SAMPLE_REGISTRY) as unknown as Buffer);
+      mockReadFile.mockResolvedValue(JSON.stringify(SAMPLE_REGISTRY));
 
       await service.build({ monorepoRoot: '/repo' });
 
