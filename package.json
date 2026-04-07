@@ -1,0 +1,26 @@
+{
+  "name": "storybook-to-design",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "catalog": "node dist/catalog/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ts-morph": "^27.0.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "fast-glob": "^3.3.3",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.3"
+  }
+}
