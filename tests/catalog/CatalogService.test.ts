@@ -3,38 +3,15 @@ import { writeFile, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 // Mock modules before importing CatalogService
-vi.mock('../../src/catalog/SourceParser', () => ({
-  SourceParser: vi.fn().mockImplementation(() => ({
-    buildFromSource: vi.fn(),
-  })),
-  lookupComponent: vi.fn(),
-}));
-
-vi.mock('../../src/catalog/StorybookFetcher', () => ({
-  fetchStorybookIndex: vi.fn(),
-  extractUsageExamples: vi.fn(),
-}));
-
-vi.mock('../../src/catalog/CacheManager', () => ({
-  CacheManager: {
-    buildHashManifest: vi.fn(),
-    isCacheValid: vi.fn(),
-    readManifest: vi.fn(),
-    writeManifest: vi.fn(),
-  },
-}));
-
-vi.mock('fast-glob', () => ({
-  default: vi.fn(),
-  glob: vi.fn(),
-}));
-
+vi.mock('../../src/catalog/SourceParser');
+vi.mock('../../src/catalog/StorybookFetcher');
+vi.mock('../../src/catalog/CacheManager');
+vi.mock('fast-glob');
 vi.mock('node:fs/promises', () => ({
   writeFile: vi.fn(),
   readFile: vi.fn(),
   mkdir: vi.fn(),
 }));
-
 vi.mock('node:fs', () => ({
   existsSync: vi.fn(),
 }));
@@ -45,12 +22,13 @@ import { fetchStorybookIndex, extractUsageExamples } from '../../src/catalog/Sto
 import { CacheManager } from '../../src/catalog/CacheManager';
 import fg from 'fast-glob';
 
+const MockSourceParser = vi.mocked(SourceParser);
+const mockFetchStorybookIndex = vi.mocked(fetchStorybookIndex);
+const mockExtractUsageExamples = vi.mocked(extractUsageExamples);
 const mockWriteFile = writeFile as MockedFunction<typeof writeFile>;
 const mockReadFile = readFile as MockedFunction<typeof readFile>;
 const mockExistsSync = existsSync as MockedFunction<typeof existsSync>;
-const mockFetchStorybookIndex = fetchStorybookIndex as MockedFunction<typeof fetchStorybookIndex>;
-const mockExtractUsageExamples = extractUsageExamples as MockedFunction<typeof extractUsageExamples>;
-const mockFg = fg as unknown as MockedFunction<(patterns: string[], options?: object) => Promise<string[]>>;
+const mockFg = vi.mocked(fg) as unknown as MockedFunction<(patterns: string[], options?: object) => Promise<string[]>>;
 
 const SAMPLE_REGISTRY = {
   version: '1',
@@ -68,29 +46,27 @@ const SAMPLE_REGISTRY = {
 
 describe('CatalogService.build()', () => {
   let service: CatalogService;
-  let mockSourceParserInstance: { buildFromSource: MockedFunction<() => typeof SAMPLE_REGISTRY> };
+  let mockBuildFromSource: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     vi.clearAllMocks();
     service = new CatalogService();
 
-    // Set up mock source parser instance
-    mockSourceParserInstance = {
-      buildFromSource: vi.fn().mockReturnValue(SAMPLE_REGISTRY),
-    };
-    (SourceParser as unknown as MockedFunction<() => typeof mockSourceParserInstance>).mockImplementation(
-      () => mockSourceParserInstance
-    );
+    // Set up mock source parser instance with a proper constructor mock
+    mockBuildFromSource = vi.fn().mockReturnValue(SAMPLE_REGISTRY);
+    MockSourceParser.mockImplementation(function (this: unknown) {
+      return { buildFromSource: mockBuildFromSource };
+    } as unknown as typeof SourceParser);
 
     // Default: fast-glob returns a list of files
     mockFg.mockResolvedValue(['/repo/packages/ui/src/Button.tsx']);
 
     // Default: no cache manifest
-    (CacheManager.readManifest as MockedFunction<typeof CacheManager.readManifest>).mockResolvedValue(null);
-    (CacheManager.buildHashManifest as MockedFunction<typeof CacheManager.buildHashManifest>).mockReturnValue({
+    vi.mocked(CacheManager.readManifest).mockResolvedValue(null);
+    vi.mocked(CacheManager.buildHashManifest).mockReturnValue({
       '/repo/packages/ui/src/Button.tsx': 'abc123',
     });
-    (CacheManager.writeManifest as MockedFunction<typeof CacheManager.writeManifest>).mockResolvedValue(undefined);
+    vi.mocked(CacheManager.writeManifest).mockResolvedValue(undefined);
 
     // Default: writeFile succeeds
     mockWriteFile.mockResolvedValue(undefined);
@@ -100,29 +76,29 @@ describe('CatalogService.build()', () => {
 
   describe('Cache hit path', () => {
     it('does NOT call SourceParser.buildFromSource when cache is valid', async () => {
-      // Arrange: valid cache
-      (CacheManager.readManifest as MockedFunction<typeof CacheManager.readManifest>).mockResolvedValue({
+      // Arrange: valid cache manifest exists
+      vi.mocked(CacheManager.readManifest).mockResolvedValue({
         '/repo/packages/ui/src/Button.tsx': 'abc123',
       });
-      (CacheManager.isCacheValid as MockedFunction<typeof CacheManager.isCacheValid>).mockReturnValue(true);
-      // Registry file exists
+      vi.mocked(CacheManager.isCacheValid).mockReturnValue(true);
+      // Registry file exists on disk
       mockExistsSync.mockReturnValue(true);
       mockReadFile.mockResolvedValue(JSON.stringify(SAMPLE_REGISTRY) as unknown as Buffer);
 
       // Act
       await service.build({ monorepoRoot: '/repo' });
 
-      // Assert
-      expect(mockSourceParserInstance.buildFromSource).not.toHaveBeenCalled();
+      // Assert: buildFromSource was NOT called
+      expect(mockBuildFromSource).not.toHaveBeenCalled();
     });
 
     it('logs "Cache hit — skipping re-parse" when cache is valid', async () => {
       const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 
-      (CacheManager.readManifest as MockedFunction<typeof CacheManager.readManifest>).mockResolvedValue({
+      vi.mocked(CacheManager.readManifest).mockResolvedValue({
         '/repo/packages/ui/src/Button.tsx': 'abc123',
       });
-      (CacheManager.isCacheValid as MockedFunction<typeof CacheManager.isCacheValid>).mockReturnValue(true);
+      vi.mocked(CacheManager.isCacheValid).mockReturnValue(true);
       mockExistsSync.mockReturnValue(true);
       mockReadFile.mockResolvedValue(JSON.stringify(SAMPLE_REGISTRY) as unknown as Buffer);
 
@@ -135,30 +111,30 @@ describe('CatalogService.build()', () => {
 
   describe('Cache miss path', () => {
     it('calls SourceParser.buildFromSource when no cache manifest exists', async () => {
-      (CacheManager.readManifest as MockedFunction<typeof CacheManager.readManifest>).mockResolvedValue(null);
+      vi.mocked(CacheManager.readManifest).mockResolvedValue(null);
 
       await service.build({ monorepoRoot: '/repo' });
 
-      expect(mockSourceParserInstance.buildFromSource).toHaveBeenCalledOnce();
+      expect(mockBuildFromSource).toHaveBeenCalledOnce();
     });
 
     it('calls SourceParser.buildFromSource when cache is invalid', async () => {
-      (CacheManager.readManifest as MockedFunction<typeof CacheManager.readManifest>).mockResolvedValue({
+      vi.mocked(CacheManager.readManifest).mockResolvedValue({
         '/repo/packages/ui/src/Button.tsx': 'old-hash',
       });
-      (CacheManager.isCacheValid as MockedFunction<typeof CacheManager.isCacheValid>).mockReturnValue(false);
+      vi.mocked(CacheManager.isCacheValid).mockReturnValue(false);
 
       await service.build({ monorepoRoot: '/repo' });
 
-      expect(mockSourceParserInstance.buildFromSource).toHaveBeenCalledOnce();
+      expect(mockBuildFromSource).toHaveBeenCalledOnce();
     });
 
     it('writes new manifest after cache miss parse', async () => {
-      (CacheManager.readManifest as MockedFunction<typeof CacheManager.readManifest>).mockResolvedValue(null);
+      vi.mocked(CacheManager.readManifest).mockResolvedValue(null);
 
       await service.build({ monorepoRoot: '/repo' });
 
-      expect(CacheManager.writeManifest).toHaveBeenCalledOnce();
+      expect(vi.mocked(CacheManager.writeManifest)).toHaveBeenCalledOnce();
     });
   });
 
@@ -235,7 +211,7 @@ describe('CatalogService.build()', () => {
       await service.build({ monorepoRoot: '/repo', registryOutputPath: '/custom/output.json' });
 
       const callArgs = mockWriteFile.mock.calls[0];
-      expect(callArgs[0]).toContain('/custom/output.json');
+      expect(callArgs[0]).toBe('/custom/output.json');
     });
   });
 });
