@@ -1,0 +1,65 @@
+# Project State
+
+## Project Reference
+
+See: .planning/PROJECT.md (updated 2026-04-07)
+
+**Core value:** An analyst can upload any old screen screenshot and immediately see what it would look like rebuilt with the new UI component library — without writing a single line of code.
+**Current focus:** Phase 1 — Component Catalog
+
+## Current Position
+
+Phase: 1 of 5 (Component Catalog)
+Plan: 0 of TBD in current phase
+Status: Ready to plan
+Last activity: 2026-04-07 — Roadmap created, phases derived from requirements
+
+Progress: [░░░░░░░░░░] 0%
+
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: -
+- Total execution time: 0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
+
+**Recent Trend:**
+- Last 5 plans: none yet
+- Trend: -
+
+*Updated after each plan completion*
+
+## Accumulated Context
+
+### Decisions
+
+Decisions are logged in PROJECT.md Key Decisions table.
+Recent decisions affecting current work:
+
+- Roadmap: Playwright cannot run serverless — deployment must be containerized (Docker on Fly.io or Railway, not Vercel)
+- Roadmap: AI pipeline is two-step (Step A: vision analysis with no catalog; Step B: component mapping with filtered catalog of 20-30 candidates)
+- Roadmap: React-only rendering for v1; Lit Element support deferred to v2 (RNDR-V2-01)
+- Roadmap: Catalog built from TypeScript source (ts-morph); Storybook stories.json used as enrichment when accessible, not required
+
+### Pending Todos
+
+None yet.
+
+### Blockers/Concerns
+
+- Phase 1: Must resolve framework split (React vs. Lit Element) in catalog schema before building — inspect actual library source at phase start
+- Phase 1: Confirm whether stories.json is pre-built in the repo or requires `storybook build --docs` to generate
+- Phase 2: Verify current Claude Vision API token limits and per-image pricing before finalizing catalog filtering strategy (20-30 component cap is a heuristic)
+- Phase 4: Validate Lit Element `customElements.define` wait strategy against actual target component library with a proof-of-concept before integrating AI pipeline
+
+## Session Continuity
+
+Last session: 2026-04-07
+Stopped at: Roadmap written to disk; REQUIREMENTS.md traceability updated; ready to plan Phase 1
+Resume file: None
