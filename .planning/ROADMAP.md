@@ -12,7 +12,7 @@ The pipeline builds in strict dependency order: first the component catalog (the
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Component Catalog** - Parse the monorepo to build the component registry that all downstream pipeline steps depend on
+- [x] **Phase 1: Component Catalog** - Parse the monorepo to build the component registry that all downstream pipeline steps depend on (completed 2026-04-07)
 - [ ] **Phase 2: AI Vision Pipeline** - Two-step Claude pipeline: visual analysis then component mapping with Zod-validated structured output
 - [ ] **Phase 3: Code Generator** - Consume AI mapping output and emit self-contained HTML pages that render the matched components
 - [ ] **Phase 4: Rendering Engine** - Playwright headless rendering with Web Component upgrade waits, CSS parity, and screenshot capture
@@ -88,7 +88,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Component Catalog | 3/4 | In Progress|  |
+| 1. Component Catalog | 4/4 | Complete   | 2026-04-07 |
 | 2. AI Vision Pipeline | 0/TBD | Not started | - |
 | 3. Code Generator | 0/TBD | Not started | - |
 | 4. Rendering Engine | 0/TBD | Not started | - |
