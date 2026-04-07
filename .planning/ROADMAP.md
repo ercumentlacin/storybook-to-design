@@ -47,7 +47,12 @@ Plans:
   2. Given Step A output, Step B returns a list of matched catalog components with confidence scores; every region maps to either a catalog component or an explicit unmatched entry
   3. Elements with no catalog match appear as a formal unmatched entry (never silently dropped and never hallucinated as a wrong component)
   4. Every AI call is logged with the image hash, prompt version, and raw response (visible in server logs)
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — SDK install, Zod vision schemas, failing test scaffold (Wave 1)
+- [ ] 02-02-PLAN.md — StepA vision analysis + catalogFilter TDD (Wave 2)
+- [ ] 02-03-PLAN.md — StepB component mapping + pipeline orchestrator TDD (Wave 3)
 
 ### Phase 3: Code Generator
 **Goal**: The app can consume the component mapping from Phase 2 and produce a self-contained HTML page that imports the component library and renders the matched layout with the original text content
@@ -90,7 +95,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Component Catalog | 5/5 | Complete   | 2026-04-07 |
-| 2. AI Vision Pipeline | 0/TBD | Not started | - |
+| 2. AI Vision Pipeline | 0/3 | Not started | - |
 | 3. Code Generator | 0/TBD | Not started | - |
 | 4. Rendering Engine | 0/TBD | Not started | - |
 | 5. Application and Deployment | 0/TBD | Not started | - |
