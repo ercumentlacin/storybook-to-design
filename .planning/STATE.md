@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-component-catalog/01-03-PLAN.md
-last_updated: "2026-04-07T10:50:14.932Z"
+stopped_at: Completed 01-component-catalog/01-02-PLAN.md
+last_updated: "2026-04-07T10:50:22.363Z"
 last_activity: 2026-04-07 — Roadmap created, phases derived from requirements
 progress:
   total_phases: 5
@@ -71,6 +71,8 @@ Recent decisions affecting current work:
 - [Phase 01-component-catalog]: AbortController timeout guard for fetch: create controller, setTimeout -> abort(), clearTimeout in finally block
 - [Phase 01-component-catalog]: tsconfig needs types: [node] explicitly for node: protocol imports — moduleResolution Node16 alone is insufficient
 - [Phase 01-component-catalog]: CacheManager uses static methods (no instantiation) — simpler call-site with no instance state to manage
+- [Phase 01-component-catalog]: Fixture files for forwardRef/memo use runtime React import (not import type) because forwardRef and memo are runtime values
+- [Phase 01-component-catalog]: Props extracted via interface/type alias lookup in source file — more reliable than symbol walking for simple prop interfaces
 
 ### Pending Todos
 
@@ -85,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T10:50:00.593Z
-Stopped at: Completed 01-component-catalog/01-03-PLAN.md
+Last session: 2026-04-07T10:50:22.360Z
+Stopped at: Completed 01-component-catalog/01-02-PLAN.md
 Resume file: None
