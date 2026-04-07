@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-component-catalog/01-04-PLAN.md
-last_updated: "2026-04-07T12:25:59.258Z"
+stopped_at: Completed 01-component-catalog/01-05-PLAN.md
+last_updated: "2026-04-07T12:57:39.308Z"
 last_activity: 2026-04-07 — Roadmap created, phases derived from requirements
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 5
+  completed_plans: 5
   percent: 25
 ---
 
@@ -54,6 +54,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-component-catalog P03 | 2.5 | 2 tasks | 5 files |
 | Phase 01-component-catalog P02 | 4 | 2 tasks | 4 files |
 | Phase 01-component-catalog P04 | 525499 | 2 tasks | 4 files |
+| Phase 01-component-catalog P05 | 8 | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,8 @@ Recent decisions affecting current work:
 - [Phase 01-component-catalog]: CLI output path is dist/src/cli.js (not dist/cli.js) — tsconfig has no rootDir; both src/ and tests/ included so TypeScript preserves directory structure
 - [Phase 01-component-catalog]: Added --glob flag to CLI for non-standard directory structures like fixtures
 - [Phase 01-component-catalog]: Vitest class constructor mocks require function keyword (not arrow function) — arrow functions cannot be used as constructors with new
+- [Phase 01-component-catalog]: fast-glob belongs in dependencies (not devDependencies) — CatalogService.ts imports it at runtime; production installs with --omit=dev would break otherwise
+- [Phase 01-component-catalog]: CLI output path is dist/src/cli.js — tsconfig has no rootDir; npm catalog script corrected from dist/catalog/index.js
 
 ### Pending Todos
 
@@ -91,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T12:25:59.255Z
-Stopped at: Completed 01-component-catalog/01-04-PLAN.md
+Last session: 2026-04-07T12:57:39.306Z
+Stopped at: Completed 01-component-catalog/01-05-PLAN.md
 Resume file: None
