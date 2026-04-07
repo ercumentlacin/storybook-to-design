@@ -7,7 +7,7 @@
     "build": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "catalog": "node dist/catalog/index.js"
+    "catalog": "node dist/src/cli.js"
   },
   "keywords": [],
   "author": "",
@@ -15,12 +15,12 @@
   "type": "commonjs",
   "dependencies": {
     "ts-morph": "^27.0.2",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "fast-glob": "^3.3.3"
   },
   "devDependencies": {
     "@types/node": "^25.5.2",
     "@types/react": "^19.2.14",
-    "fast-glob": "^3.3.3",
     "typescript": "^6.0.2",
     "vitest": "^4.1.3"
   }
