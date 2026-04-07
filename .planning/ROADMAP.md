@@ -29,13 +29,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The catalog service re-reads the monorepo only when source files have changed (content-hash cache invalidation is observable — unchanged runs complete without re-parsing)
   3. When the deployed Storybook URL is reachable, the catalog includes usage examples from stories.json; when it is not reachable, the catalog falls back to source-only data without crashing
   4. A component name from the catalog can be looked up and returns its props schema and at least one usage example
-**Plans**: 4 plans
+**Plans**: 5 plans
 
 Plans:
 - [ ] 01-01-PLAN.md — Project scaffold, dependencies, Zod schemas, test fixtures
 - [ ] 01-02-PLAN.md — ts-morph SourceParser with TDD (CAT-01, CAT-03)
 - [ ] 01-03-PLAN.md — StorybookFetcher and CacheManager with TDD (CAT-02)
 - [ ] 01-04-PLAN.md — CatalogService orchestrator and CLI entry point
+- [ ] 01-05-PLAN.md — Gap closure: fix fast-glob runtime dependency and catalog script path
 
 ### Phase 2: AI Vision Pipeline
 **Goal**: The app can analyze an uploaded screenshot through a two-step Claude pipeline — first extracting layout regions and text, then mapping those regions to catalog components — and return Zod-validated structured JSON
@@ -88,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Component Catalog | 4/4 | Complete   | 2026-04-07 |
+| 1. Component Catalog | 4/5 | Gap closure | 2026-04-07 |
 | 2. AI Vision Pipeline | 0/TBD | Not started | - |
 | 3. Code Generator | 0/TBD | Not started | - |
 | 4. Rendering Engine | 0/TBD | Not started | - |
