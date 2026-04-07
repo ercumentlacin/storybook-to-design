@@ -16,9 +16,9 @@
 
 ### Component Catalog
 
-- [ ] **CAT-01**: App parses the monorepo source code to build a component catalog (ts-morph)
-- [ ] **CAT-02**: App enriches the catalog with Storybook stories.json when the deployed URL is accessible; falls back to source-only when unavailable
-- [ ] **CAT-03**: Catalog includes component names, props, and usage examples for each component
+- [x] **CAT-01**: App parses the monorepo source code to build a component catalog (ts-morph)
+- [x] **CAT-02**: App enriches the catalog with Storybook stories.json when the deployed URL is accessible; falls back to source-only when unavailable
+- [x] **CAT-03**: Catalog includes component names, props, and usage examples for each component
 
 ### AI Analysis
 
@@ -76,9 +76,9 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CAT-01 | Phase 1 | Pending |
-| CAT-02 | Phase 1 | Pending |
-| CAT-03 | Phase 1 | Pending |
+| CAT-01 | Phase 1 | Complete |
+| CAT-02 | Phase 1 | Complete |
+| CAT-03 | Phase 1 | Complete |
 | ANLZ-01 | Phase 2 | Pending |
 | ANLZ-02 | Phase 2 | Pending |
 | MAP-01 | Phase 2 | Pending |
