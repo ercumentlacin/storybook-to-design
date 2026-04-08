@@ -1,21 +1,19 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { StepAOutput, ComponentMatch } from '../../src/vision/schema';
 
+const mockCreate = vi.fn();
+
 vi.mock('@anthropic-ai/sdk', () => {
-  const mockCreate = vi.fn();
   return {
-    default: vi.fn().mockImplementation(() => ({
-      messages: { create: mockCreate },
-    })),
-    __mockCreate: mockCreate,
+    default: vi.fn().mockImplementation(function () {
+      return {
+        messages: { create: mockCreate },
+      };
+    }),
   };
 });
 
-// StepB.ts does not exist yet — this import will fail until implementation exists (RED state)
-import Anthropic from '@anthropic-ai/sdk';
 import { runStepB } from '../../src/vision/StepB';
-
-const mockCreate = (Anthropic as any).__mockCreate as ReturnType<typeof vi.fn>;
 
 const regions: StepAOutput['regions'] = [
   { id: 'r1', type: 'button', position: { x: 0, y: 0, width: 10, height: 5 }, visibleText: 'Save' },
