@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-ai-vision-pipeline/02-01-PLAN.md
-last_updated: "2026-04-08T08:36:18.210Z"
+stopped_at: Completed 02-ai-vision-pipeline/02-02-PLAN.md
+last_updated: "2026-04-08T08:42:14.271Z"
 last_activity: 2026-04-07 — Roadmap created, phases derived from requirements
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 8
-  completed_plans: 6
+  completed_plans: 7
   percent: 25
 ---
 
@@ -56,6 +56,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-component-catalog P04 | 525499 | 2 tasks | 4 files |
 | Phase 01-component-catalog P05 | 8 | 1 tasks | 2 files |
 | Phase 02-ai-vision-pipeline P01 | 8 | 2 tasks | 7 files |
+| Phase 02-ai-vision-pipeline P02 | 10 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -83,6 +84,8 @@ Recent decisions affecting current work:
 - [Phase 01-component-catalog]: CLI output path is dist/src/cli.js — tsconfig has no rootDir; npm catalog script corrected from dist/catalog/index.js
 - [Phase 02-ai-vision-pipeline]: Static imports in vitest test files (not top-level await) required for CommonJS tsconfig compatibility — vi.mock() hoisting handles ordering
 - [Phase 02-ai-vision-pipeline]: ComponentMatchSchema uses Zod discriminated union on matched:true|false for type-safe narrowing of reason vs confidence fields
+- [Phase 02-ai-vision-pipeline]: output_config.format requires { type: 'json_schema', schema: {...} } wrapping — inline JSON Schema used instead of z.toJSONSchema() to avoid Zod v4/SDK incompatibility
+- [Phase 02-ai-vision-pipeline]: vitest mock for class constructor: const mockCreate = vi.fn() declared outside vi.mock() factory so test suite can call mockCreate.mockResolvedValue() directly; factory uses function keyword
 
 ### Pending Todos
 
@@ -97,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-08T08:36:18.204Z
-Stopped at: Completed 02-ai-vision-pipeline/02-01-PLAN.md
+Last session: 2026-04-08T08:42:14.264Z
+Stopped at: Completed 02-ai-vision-pipeline/02-02-PLAN.md
 Resume file: None
