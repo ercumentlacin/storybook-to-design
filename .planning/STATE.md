@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-component-catalog/01-05-PLAN.md
-last_updated: "2026-04-07T18:22:07.320Z"
+stopped_at: Completed 02-ai-vision-pipeline/02-01-PLAN.md
+last_updated: "2026-04-08T08:36:18.210Z"
 last_activity: 2026-04-07 — Roadmap created, phases derived from requirements
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 5
-  completed_plans: 5
+  total_plans: 8
+  completed_plans: 6
   percent: 25
 ---
 
@@ -55,6 +55,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-component-catalog P02 | 4 | 2 tasks | 4 files |
 | Phase 01-component-catalog P04 | 525499 | 2 tasks | 4 files |
 | Phase 01-component-catalog P05 | 8 | 1 tasks | 2 files |
+| Phase 02-ai-vision-pipeline P01 | 8 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,8 @@ Recent decisions affecting current work:
 - [Phase 01-component-catalog]: Vitest class constructor mocks require function keyword (not arrow function) — arrow functions cannot be used as constructors with new
 - [Phase 01-component-catalog]: fast-glob belongs in dependencies (not devDependencies) — CatalogService.ts imports it at runtime; production installs with --omit=dev would break otherwise
 - [Phase 01-component-catalog]: CLI output path is dist/src/cli.js — tsconfig has no rootDir; npm catalog script corrected from dist/catalog/index.js
+- [Phase 02-ai-vision-pipeline]: Static imports in vitest test files (not top-level await) required for CommonJS tsconfig compatibility — vi.mock() hoisting handles ordering
+- [Phase 02-ai-vision-pipeline]: ComponentMatchSchema uses Zod discriminated union on matched:true|false for type-safe narrowing of reason vs confidence fields
 
 ### Pending Todos
 
@@ -94,6 +97,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-07T12:57:39.306Z
-Stopped at: Completed 01-component-catalog/01-05-PLAN.md
+Last session: 2026-04-08T08:36:18.204Z
+Stopped at: Completed 02-ai-vision-pipeline/02-01-PLAN.md
 Resume file: None
