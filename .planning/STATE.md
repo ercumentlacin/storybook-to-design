@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-ai-vision-pipeline/02-02-PLAN.md
-last_updated: "2026-04-08T08:42:14.271Z"
+stopped_at: Completed 02-ai-vision-pipeline/02-03-PLAN.md
+last_updated: "2026-04-08T08:46:59.645Z"
 last_activity: 2026-04-07 — Roadmap created, phases derived from requirements
 progress:
   total_phases: 5
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
   percent: 25
 ---
 
@@ -57,6 +57,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-component-catalog P05 | 8 | 1 tasks | 2 files |
 | Phase 02-ai-vision-pipeline P01 | 8 | 2 tasks | 7 files |
 | Phase 02-ai-vision-pipeline P02 | 10 | 2 tasks | 3 files |
+| Phase 02-ai-vision-pipeline P03 | 2 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -86,6 +87,9 @@ Recent decisions affecting current work:
 - [Phase 02-ai-vision-pipeline]: ComponentMatchSchema uses Zod discriminated union on matched:true|false for type-safe narrowing of reason vs confidence fields
 - [Phase 02-ai-vision-pipeline]: output_config.format requires { type: 'json_schema', schema: {...} } wrapping — inline JSON Schema used instead of z.toJSONSchema() to avoid Zod v4/SDK incompatibility
 - [Phase 02-ai-vision-pipeline]: vitest mock for class constructor: const mockCreate = vi.fn() declared outside vi.mock() factory so test suite can call mockCreate.mockResolvedValue() directly; factory uses function keyword
+- [Phase 02-ai-vision-pipeline]: StepB sends text-only prompt (no image) — per research anti-pattern: image should not be re-sent to Step B
+- [Phase 02-ai-vision-pipeline]: Pipeline integrity check uses Set diff on regionIds — throws /region.*integrity/i error if any StepA region missing from StepB output
+- [Phase 02-ai-vision-pipeline]: src/types/vision.ts as public re-export barrel for downstream Phase 3 code generator
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-08T08:42:14.264Z
-Stopped at: Completed 02-ai-vision-pipeline/02-02-PLAN.md
+Last session: 2026-04-08T08:46:59.634Z
+Stopped at: Completed 02-ai-vision-pipeline/02-03-PLAN.md
 Resume file: None
