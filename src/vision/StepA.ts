@@ -61,9 +61,11 @@ export async function runStepA(
         ],
       },
     ],
-    // @ts-ignore — output_config is a newer API field not yet in older SDK typings
     output_config: {
-      format: stepAJsonSchema,
+      format: {
+        type: 'json_schema' as const,
+        schema: stepAJsonSchema as { [key: string]: unknown },
+      },
     },
   });
 
