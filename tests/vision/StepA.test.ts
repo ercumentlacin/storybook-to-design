@@ -1,21 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+const mockCreate = vi.fn();
+
 vi.mock('@anthropic-ai/sdk', () => {
-  const mockCreate = vi.fn();
   return {
-    default: vi.fn().mockImplementation(() => ({
-      messages: { create: mockCreate },
-    })),
-    __mockCreate: mockCreate,
+    default: vi.fn().mockImplementation(function () {
+      return { messages: { create: mockCreate } };
+    }),
   };
 });
 
 // Static imports after vi.mock — vitest hoists vi.mock calls above imports
 import Anthropic from '@anthropic-ai/sdk';
-// StepA.ts does not exist yet — this import will fail until implementation exists (RED state)
 import { runStepA } from '../../src/vision/StepA';
-
-const mockCreate = (Anthropic as any).__mockCreate as ReturnType<typeof vi.fn>;
 
 describe('runStepA', () => {
   beforeEach(() => { vi.clearAllMocks(); });
