@@ -13,7 +13,8 @@ vi.mock('node:fs/promises', () => ({
   readFile: vi.fn(),
 }));
 
-const { runPipeline } = await import('../../src/vision/pipeline');
+// pipeline.ts does not exist yet — this import will fail until implementation exists (RED state)
+import { runPipeline } from '../../src/vision/pipeline';
 import { runStepA } from '../../src/vision/StepA';
 import { runStepB } from '../../src/vision/StepB';
 import { filterCatalog } from '../../src/vision/catalogFilter';

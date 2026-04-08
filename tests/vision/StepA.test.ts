@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { StepAOutputSchema } from '../../src/vision/schema';
 
 vi.mock('@anthropic-ai/sdk', () => {
   const mockCreate = vi.fn();
@@ -11,11 +10,12 @@ vi.mock('@anthropic-ai/sdk', () => {
   };
 });
 
-// Import after mock
-const { runStepA } = await import('../../src/vision/StepA');
+// Static imports after vi.mock — vitest hoists vi.mock calls above imports
 import Anthropic from '@anthropic-ai/sdk';
+// StepA.ts does not exist yet — this import will fail until implementation exists (RED state)
+import { runStepA } from '../../src/vision/StepA';
 
-const mockCreate = (Anthropic as any).__mockCreate ?? (new (Anthropic as any)()).messages.create;
+const mockCreate = (Anthropic as any).__mockCreate as ReturnType<typeof vi.fn>;
 
 describe('runStepA', () => {
   beforeEach(() => { vi.clearAllMocks(); });

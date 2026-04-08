@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { StepAOutput } from '../../src/vision/schema';
+import type { StepAOutput, ComponentMatch } from '../../src/vision/schema';
 
 vi.mock('@anthropic-ai/sdk', () => {
   const mockCreate = vi.fn();
@@ -11,9 +11,11 @@ vi.mock('@anthropic-ai/sdk', () => {
   };
 });
 
-const { runStepB } = await import('../../src/vision/StepB');
+// StepB.ts does not exist yet — this import will fail until implementation exists (RED state)
 import Anthropic from '@anthropic-ai/sdk';
-const mockCreate = (Anthropic as any).__mockCreate ?? (new (Anthropic as any)()).messages.create;
+import { runStepB } from '../../src/vision/StepB';
+
+const mockCreate = (Anthropic as any).__mockCreate as ReturnType<typeof vi.fn>;
 
 const regions: StepAOutput['regions'] = [
   { id: 'r1', type: 'button', position: { x: 0, y: 0, width: 10, height: 5 }, visibleText: 'Save' },
@@ -54,7 +56,7 @@ describe('runStepB', () => {
       usage: { input_tokens: 200, output_tokens: 80 },
     });
     const result = await runStepB(regions, catalogSubset, 'hash1');
-    const unmatched = result.matches.filter(m => !m.matched);
+    const unmatched = result.matches.filter((m: ComponentMatch) => !m.matched);
     expect(unmatched).toHaveLength(1);
     expect(unmatched[0].matched).toBe(false);
     if (!unmatched[0].matched) {
